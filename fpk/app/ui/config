@@ -1,0 +1,1 @@
+{".url":{"loginappearance.main":{"title":"登录页外观","icon":"images/icon-{0}.png","type":"iframe","gatewaySocket":"app.sock","gatewayPrefix":"/app/loginappearance","url":"/app/loginappearance/","width":1280,"height":820,"allUsers":false}}}

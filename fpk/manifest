@@ -1,0 +1,9 @@
+appname = loginappearance
+version = 0.2.0
+display_name = 登录页外观
+desc = 自定义飞牛登录页的外观
+maintainer = local
+platform = x86
+source = thirdparty
+desktop_uidir = ui
+desktop_applaunchname = loginappearance.main

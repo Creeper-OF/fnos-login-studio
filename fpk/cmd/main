@@ -1,0 +1,21 @@
+#!/bin/sh
+pidfile="$TRIM_PKGVAR/server.pid"
+case "$1" in
+start)
+ mkdir -p "$TRIM_PKGVAR"
+ export FNOS_STUDIO_BASE="$TRIM_APPDEST"
+ export FNOS_STUDIO_PUBLIC=/var/lib/fnos-login-studio/public
+ export FNOS_STUDIO_SOCKET="$TRIM_APPDEST/app.sock"
+ export FNOS_STUDIO_NATIVE=1
+ export PYTHONPATH="$TRIM_APPDEST/vendor"
+ nohup /usr/bin/python3 "$TRIM_APPDEST/native_supervisor.py" >>"$TRIM_PKGVAR/server.log" 2>&1 &
+ echo "$!" > "$pidfile"
+ ;;
+stop)
+ if [ -f "$pidfile" ]; then kill "$(cat "$pidfile")" 2>/dev/null || true; rm -f "$pidfile"; fi
+ ;;
+status)
+ test -f "$pidfile" && kill -0 "$(cat "$pidfile")" 2>/dev/null || exit 3
+ ;;
+*) exit 1 ;;
+esac
